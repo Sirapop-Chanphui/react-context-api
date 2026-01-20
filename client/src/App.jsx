@@ -3,15 +3,21 @@ import "./App.css";
 
 import HomePage from "./pages/HomePage.jsx";
 import ViewProductPage from "./pages/ViewProductPage.jsx";
+import { createContext } from "react";
+
+export const UserContext = createContext(null)
 
 function App() {
+
   const userData = {
     username: "John",
     avatar: "https://placedog.net/100/100",
     level: "platinum",
   };
 
-  return (
+
+return (
+  <UserContext.Provider value={userData}>
     <div className="App">
       <Router>
         <Routes>
@@ -20,7 +26,8 @@ function App() {
         </Routes>
       </Router>
     </div>
-  );
+  </UserContext.Provider>
+);
 }
 
 export default App;
